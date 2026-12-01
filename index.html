@@ -41,9 +41,9 @@ nav ul{list-style:none;display:flex;gap:clamp(12px,2.4vw,28px);margin:0;padding:
 nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
 nav ul a:hover{color:var(--lap)}
 header.hero{padding-top:clamp(40px,6vw,80px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(36px,5.4vw,64px)}
-.hero p.lead{font-size:18px;color:var(--soft);margin:0 0 20px;max-width:34em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,640px);gap:22px;align-content:center;min-height:clamp(360px,54vh,520px)}
+.hero h1{font-size:clamp(40px,6vw,76px)}
+.hero p.lead{font-size:18px;color:var(--soft);margin:0 0 24px;max-width:32em}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -101,6 +101,16 @@ header.hero{padding-top:clamp(40px,6vw,80px)}
 .way span{font-weight:600;overflow-wrap:anywhere}
 footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 60%,transparent);font-size:14px;padding:0 0 28px}
 footer .wrap{border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent);padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* cielo animado del inicio: siempre de noche, para que la galaxia se vea en cualquier tema */
+nav{background:rgba(20,15,20,.86);border-bottom-color:#33262f}
+nav .logo{color:#f6eef3}
+nav ul a{color:#b9a8b5}
+header.hero{background:#140f14;color:#f6eef3;position:relative;isolation:isolate}
+header.hero .lead{color:#c9b8c4}
+header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
+#sky{position:absolute;left:0;top:0;width:100%;z-index:-1;display:block;pointer-events:none}
+.stage{z-index:1}
 @media(max-width:860px){.hero-grid,.sec-head,.proj,.about-grid{grid-template-columns:minmax(0,1fr)}.proj.flip .media{order:0}}
 @media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.shots .frame:nth-child(1),.shots .frame:nth-child(3){display:none}nav ul{gap:14px}.media .duo .frame:last-child{width:88%;margin-top:-30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.way{transition:none}}
@@ -120,6 +130,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent);p
 </nav>
 
 <header class="hero" id="inicio">
+  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <h1>Creo webs y sistemas para negocios.</h1>
     <div>
@@ -251,5 +262,68 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent);p
 <footer>
   <div class="wrap"><span>Carla Nieto · Webs y sistemas para negocios</span><span>Resistencia, Chaco, Argentina</span></div>
 </footer>
+<script>
+{
+const cv=document.getElementById('sky'),hero=document.querySelector('header.hero'),stage=document.querySelector('.stage');
+const ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,stars=[],dust=[],cx=0,cy=0,mx=0,my=0,tx=0,ty=0,t=0,run=true,raf=0;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pinks=['255,141,177','240,88,140','214,51,108','255,200,220'];
+function build(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  W=hero.clientWidth;H=Math.max(stage.offsetTop+60,320);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const phone=W<700;
+  cx=phone?W*.66:W*.76;cy=phone?H*.42:Math.min(H*.42,stage.offsetTop*.5+20);
+  const R=phone?W*.7:Math.min(W*.3,stage.offsetTop*.75);dim=phone?.55:1;
+  const n=Math.round(Math.min(1700,Math.max(420,W*H/520)));
+  seed=7;stars=[];
+  for(let i=0;i<n;i++){
+    const core=rnd()<.22;
+    const r=core?R*.18*Math.pow(rnd(),1.6):R*(.12+.88*Math.pow(rnd(),.9));
+    const arm=Math.floor(rnd()*3);
+    const a=arm*2.094+r/R*4.6+(rnd()-.5)*(core?6.28:.42)+(rnd()-.5)*(rnd()-.5)*1.6;
+    stars.push({r,a,w:.00035+.0016*Math.pow(1-r/R,1.4),s:.5+rnd()*(core?1.1:1.5),c:core?'255,226,236':pinks[Math.floor(rnd()*pinks.length)],tw:rnd()*6.28,ts:.6+rnd()*1.8,z:.4+rnd()*.6});
+  }
+  dust=[];
+  for(let i=0;i<Math.round(W*H/5200);i++)dust.push({x:rnd()*W,y:rnd()*H,s:.4+rnd()*.9,v:.03+rnd()*.08,tw:rnd()*6.28});
+  R0=R;
+}
+let R0=1,dim=1;
+function frame(){
+  t+=1;
+  ctx.clearRect(0,0,W,H);
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const ox=cx+mx*18,oy=cy+my*12;
+  const g=ctx.createRadialGradient(ox,oy,0,ox,oy,R0*.55);
+  g.addColorStop(0,'rgba(255,170,200,'+(.3*dim).toFixed(2)+')');g.addColorStop(.35,'rgba(214,51,108,.10)');g.addColorStop(1,'rgba(214,51,108,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(const d of dust){
+    d.x-=d.v;if(d.x<-2)d.x=W+2;
+    const al=.25+.25*Math.sin(t*.02+d.tw);
+    ctx.fillStyle='rgba(246,238,243,'+al.toFixed(3)+')';ctx.fillRect(d.x,d.y,d.s,d.s);
+  }
+  const tilt=-.38,ct=Math.cos(tilt),st=Math.sin(tilt);
+  for(const s of stars){
+    s.a+=still?0:s.w;
+    const ex=Math.cos(s.a)*s.r,ey=Math.sin(s.a)*s.r*.42;
+    const x=ox+ex*ct-ey*st+mx*10*s.z,y=oy+ex*st+ey*ct+my*8*s.z;
+    if(x<-4||x>W+4||y<-4||y>H+4)continue;
+    const al=(.5+.45*Math.sin(t*.03*s.ts+s.tw))*dim;
+    ctx.fillStyle='rgba('+s.c+','+al.toFixed(3)+')';
+    ctx.beginPath();ctx.arc(x,y,s.s,0,6.283);ctx.fill();
+  }
+  if(!still&&run)raf=requestAnimationFrame(frame);
+}
+function start(){cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(frame)}
+build();frame();
+const ro=new ResizeObserver(()=>{build();if(still)frame()});ro.observe(hero);
+const io=new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!still)start()});io.observe(hero);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!still)start()});
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1});
+hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
+}
+</script>
 </body>
 </html>
