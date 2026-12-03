@@ -91,6 +91,12 @@ header.hero{padding-top:clamp(40px,6vw,80px)}
 .clips button:focus-visible{outline:3px solid var(--lap);outline-offset:2px}
 .cap{margin:12px 0 2px;color:var(--soft);font-size:15px}
 .note{margin:0;color:var(--soft);font-size:13px;opacity:.8}
+.proj.wide{grid-template-columns:minmax(0,1fr);align-items:start}
+.proj.wide>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px)}
+.proj.wide>div:last-child>.kind,.proj.wide>div:last-child>h3,.proj.wide>div:last-child>p{grid-column:1}
+.proj.wide>div:last-child>ul.does{grid-column:2;grid-row:1/span 4}
+.proj.wide>div:last-child>ul.tags{grid-column:1}
+@media(max-width:860px){.proj.wide>div:last-child{grid-template-columns:minmax(0,1fr)}.proj.wide>div:last-child>ul.does{grid-column:1;grid-row:auto}}
 .about{background:var(--blush)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
 .about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
@@ -210,7 +216,7 @@ header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
       </div>
     </article>
 
-    <article class="proj">
+    <article class="proj wide">
       <div class="media">
         <div class="player">
           <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Cotizador de Evolution</span></div>
