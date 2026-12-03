@@ -83,6 +83,14 @@ header.hero{padding-top:clamp(40px,6vw,80px)}
 .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
 .video b{display:block;font-family:Fraunces,serif;font-size:20px;margin-bottom:4px}
 .video small{color:var(--soft);font-size:14px}
+.player .frame{border-radius:12px;box-shadow:0 18px 50px -20px rgba(80,10,40,.35)}
+.player video{display:block;width:100%;aspect-ratio:1280/622;background:#0b1520}
+.clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.clips button{font:600 14px Manrope,system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.clips button[aria-selected=true]{background:var(--lap);border-color:var(--lap);color:#fff}
+.clips button:focus-visible{outline:3px solid var(--lap);outline-offset:2px}
+.cap{margin:12px 0 2px;color:var(--soft);font-size:15px}
+.note{margin:0;color:var(--soft);font-size:13px;opacity:.8}
 .about{background:var(--blush)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
 .about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
@@ -204,12 +212,18 @@ header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
 
     <article class="proj">
       <div class="media">
-        <div class="video" role="img" aria-label="Lugar para el video de demostración del sistema">
-          <div>
-            <div class="play"></div>
-            <b>Demo en video</b>
-            <small>Próximamente: recorrido por el sistema con datos de ejemplo.</small>
+        <div class="player">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Cotizador de Evolution</span></div>
+            <video id="demo" src="demo-recorrido.mp4" poster="demo-recorrido.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demostración del cotizador"></video>
           </div>
+          <div class="clips" role="tablist" aria-label="Elegí qué parte ver">
+            <button role="tab" aria-selected="true" data-v="recorrido" data-c="Inicio, proyectos, agenda y clientes.">Recorrido</button>
+            <button role="tab" aria-selected="false" data-v="presupuesto" data-c="Un presupuesto nuevo, del cliente al resultado: sistema, consumo, componentes y análisis.">Presupuesto</button>
+            <button role="tab" aria-selected="false" data-v="plano-3d" data-c="Se sube una foto aérea del techo, se marca la escala y el sistema ubica los paneles. Después se ve en 3D.">Techo en 3D</button>
+            <button role="tab" aria-selected="false" data-v="pdf" data-c="El presupuesto en PDF que recibe el cliente, de varias páginas.">PDF</button>
+          </div>
+          <p class="cap" id="cap">Inicio, proyectos, agenda y clientes.</p>
+          <p class="note">Grabado con un cliente y un proyecto de ejemplo. Algunos importes internos aparecen difuminados.</p>
         </div>
       </div>
       <div>
@@ -323,6 +337,13 @@ const io=new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!still)sta
 document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!still)start()});
 hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1});
 hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
+}
+</script>
+<script>
+{
+const v=document.getElementById('demo'),cap=document.getElementById('cap'),bs=[...document.querySelectorAll('.clips button')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));v.src='demo-'+b.dataset.v+'.mp4';v.poster='demo-'+b.dataset.v+'.jpg';cap.textContent=b.dataset.c;const p=v.play();if(p&&p.catch)p.catch(()=>{})}));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
 }
 </script>
 </body>
