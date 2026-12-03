@@ -97,6 +97,12 @@ header.hero{padding-top:clamp(40px,6vw,80px)}
 .proj.wide>div:last-child>ul.does{grid-column:2;grid-row:1/span 4}
 .proj.wide>div:last-child>ul.tags{grid-column:1}
 @media(max-width:860px){.proj.wide>div:last-child{grid-template-columns:minmax(0,1fr)}.proj.wide>div:last-child>ul.does{grid-column:1;grid-row:auto}}
+.navcta{background:var(--lap);color:#fff!important;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.navcta:hover{filter:brightness(1.08)}
+.cta.big{margin:0 0 36px}
+.cta.big .btn{min-height:56px;padding:0 28px;font-size:17px}
+.contact .btn.ghost.light{border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
+@media(max-width:600px){.navcta{padding:6px 12px;font-size:14px}.cta.big .btn{width:100%;justify-content:center}}
 .about{background:var(--blush)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
 .about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
@@ -139,6 +145,7 @@ header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
+      <li><a class="navcta" href="https://wa.me/5493624177377?text=Hola%20Carla%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener">Agendar reunión</a></li>
     </ul>
   </div>
 </nav>
@@ -150,8 +157,8 @@ header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
     <div>
       <p class="lead">Soy Carla, de Resistencia, Chaco. Entiendo qué necesita un negocio y lo construyo: desde la primera pantalla hasta que está publicado y funcionando.</p>
       <div class="cta">
-        <a class="btn main" href="#proyectos">Ver proyectos</a>
-        <a class="btn ghost" href="#contacto">Contactarme</a>
+        <a class="btn main" href="https://wa.me/5493624177377?text=Hola%20Carla%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener">Agendar una reunión</a>
+        <a class="btn ghost" href="#proyectos">Ver proyectos</a>
       </div>
     </div>
   </div>
@@ -267,10 +274,14 @@ header.hero .btn.ghost{border-color:#4a3843;color:#f6eef3}
 
 <section class="band contact" id="contacto">
   <div class="wrap">
-    <h2>Hablemos.</h2>
-    <p>Busco sumarme a un equipo o tomar proyectos de webs y sistemas para negocios. Respondo rápido por WhatsApp o por mail.</p>
+    <h2>¿Tenés un proyecto en mente?</h2>
+    <p>Agendemos una charla corta: me contás qué necesita tu negocio y te cuento cómo lo resolvería. También estoy abierta a sumarme a un equipo.</p>
+    <div class="cta big">
+      <a class="btn main" href="https://wa.me/5493624177377?text=Hola%20Carla%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener">Agendar una reunión por WhatsApp</a>
+      <a class="btn ghost light" href="mailto:carla.nieto04@gmail.com?subject=Quiero%20agendar%20una%20reuni%C3%B3n">Escribirme un mail</a>
+    </div>
     <div class="ways">
-      <a class="way" href="https://wa.me/5493624177377" target="_blank" rel="noopener"><small>WhatsApp</small><span>362 417-7377</span></a>
+      <a class="way" href="https://wa.me/5493624177377?text=Hola%20Carla%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener"><small>WhatsApp</small><span>362 417-7377</span></a>
       <a class="way" href="mailto:carla.nieto04@gmail.com"><small>Mail</small><span>carla.nieto04@gmail.com</span></a>
       <a class="way" href="https://www.linkedin.com/in/carla-nieto-a70b99290/" target="_blank" rel="noopener"><small>LinkedIn</small><span>Carla Nieto</span></a>
       <a class="way" href="https://github.com/carlanieto04-hue" target="_blank" rel="noopener"><small>GitHub</small><span>carlanieto04-hue</span></a>
